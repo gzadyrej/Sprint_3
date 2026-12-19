@@ -9,15 +9,15 @@ class OnlineSalesRegisterCollector:
         self.__tax_rate = {'чипсы': 20, 'кола': 20, 'печенье': 20, 'молоко': 10, 'кефир': 10}
 
     @property 
-    def state(self):
+    def name_items(self):
         return self.__name_items
         
     @property 
-    def state(self):
+    def number_items(self):
         return self.__number_items
         
     def add_item_to_cheque(self, name):
-        if len(name_items) == 0 or len(name_items) > 40:
+        if len(name) == 0 or len(name) > 40:
             raise ValueError('Нельзя добавить товар, если в его названии нет символов или их больше 40')
 
         if name not in self.__item_price:
@@ -41,7 +41,7 @@ class OnlineSalesRegisterCollector:
         else:
             return sum(total)
         
-     def twenty_percent_tax_calculation(self):
+    def twenty_percent_tax_calculation(self):
         twenty_percent_tax = [item for item in self.__name_items if self.__tax_rate[item] == 20]
         total = [self.__item_price[item] for item in twenty_percent_tax]
 
@@ -62,7 +62,7 @@ class OnlineSalesRegisterCollector:
     def total_tax(self):
         return self.ten_percent_tax_calculation() + self.twenty_percent_tax_calculation()
     
-     @staticmethod
+    @staticmethod
     def get_telephone_number(telephone_number):
         if not isinstance(telephone_number, int):
             raise ValueError('Необходимо ввести цифры')
